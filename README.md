@@ -10,7 +10,7 @@ with a fallback for when the key isn't set. No dependencies.
 
 ```toml
 [dependencies]
-"github.com/martian56/raven-dotenv" = "v0.4.0"
+"github.com/martian56/raven-dotenv" = "v0.5.0"
 ```
 
 ## Usage
