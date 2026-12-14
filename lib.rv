@@ -200,16 +200,17 @@ fun _parse_value(rest: str, lineno: int) -> Result[str, ParseError] {
 // backslash escapes the next character (double quotes), otherwise the contents
 // are literal (single quotes).
 fun _parse_quoted(rest: str, lineno: int, quote: str, escapes: bool) -> Result[str, ParseError] {
-    let n = rest.length()
+    let cs = rest.chars()
+    let n = len(cs)
     var i = 1
     var out = ""
     while i < n {
-        let c = rest.char_at(i)
+        let c = cs[i]
         if c == quote {
             return Ok(out)
         }
         if escapes and c == "\\" and i + 1 < n {
-            out = out.concat(_unescape(rest.char_at(i + 1)))
+            out = out.concat(_unescape(cs[i + 1]))
             i += 2
         } else {
             out = out.concat(c)

@@ -110,3 +110,10 @@ fun test_empty_key_is_an_error() {
         case Err(e) { assert_true(e.message.contains("empty key")) }
     }
 }
+
+fun test_non_ascii_values() {
+    let c = ok("GREETING=\"héllo\\twörld\"\nNAME='日本語' \nNOTE=café # cmt\n")
+    assert_eq_str(c.get_or("GREETING", ""), "héllo\twörld")
+    assert_eq_str(c.get_or("NAME", ""), "日本語")
+    assert_eq_str(c.get_or("NOTE", ""), "café")
+}
